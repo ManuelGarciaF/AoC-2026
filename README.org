@@ -1,0 +1,14 @@
+#+title: Advent of Code 2026
+
+Solutions for [[https://adventofcode.com/][Advent of Code 2026]]. In Kotlin this year since I got annoyed by file parsing in go.
+
+Run using:
+#+begin_src bash :eval never
+./run.sh [day number] [file]
+#+end_src
+
+For example:
+#+begin_src bash :eval never
+./run.sh 01 # Runs day 01 with src/day01/sample 
+./run.sh 01 input # Runs day 01 with src/day01/input
+#+end_src
