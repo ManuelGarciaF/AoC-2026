@@ -21,20 +21,18 @@ fun main(args: Array<String>) {
     println("Part 2: ${part2(colors)}")
 }
 
-fun off(pos: Int, color: Int) = (color - pos + 1).mod(6) + 1
+fun off(pos: Int, color: Int) = (color - pos - 1).mod(6) + 1
 
 fun part1(colors: List<Int>) = colors.fold(0) { pos, color -> pos + off(pos, color) }
 
-// Best choice always is to repeat the same color. When done with color switch to next best.
-fun part2(colors: List<Int>): Int {
-    val counts = colors.groupingBy { it }.eachCount().toMutableMap()
-
-    var pos = 0
-    while (counts.isNotEmpty()) {
-        val (color, count) = counts.maxBy { off(pos, it.key) }
-        pos += off(pos, color) + (count - 1) * 6
-        counts.remove(color)
+// Group them since the best option is always to stick to the same color.
+// Then, the next best option always is to go to the previous in numerical order.
+// Have to start with 0 (red).
+fun part2(colors: List<Int>) = colors
+    .groupingBy { it }
+    .eachCount()
+    .entries
+    .sortedByDescending { off(0, it.key) }
+    .fold(0) { pos, (color, count) ->
+        pos + off(pos, color) + (count - 1) * 6
     }
-
-    return pos
-}
