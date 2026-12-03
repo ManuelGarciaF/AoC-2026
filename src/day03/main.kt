@@ -25,10 +25,8 @@ fun part1(grid: Grid) =
         val row = grid[y]
         row.indices.sumOf { x ->
             if (!row[x]) 0
-            else {
-                (1..<min(row.size - x, grid.size - y)).count { i ->
-                    row[x + i] && grid[x, y + i] && grid[x + i, y + i]
-                }
+            else (1..<min(row.size - x, grid.size - y)).count { i ->
+                row[x + i] && grid[x, y + i] && grid[x + i, y + i]
             }
         }
     }
