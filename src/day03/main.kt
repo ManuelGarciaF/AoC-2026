@@ -2,6 +2,7 @@ package day03
 
 import java.io.File
 import kotlin.math.min
+import kotlin.time.measureTimedValue
 
 typealias Grid = Array<BooleanArray>
 
@@ -10,14 +11,20 @@ private operator fun Grid.get(x: Int, y: Int): Boolean = this[y][x]
 fun main(args: Array<String>) {
     require(args.size == 1) { "Requires an input file" }
 
-    val grid: Grid = File(args[0])
-        .readLines()
-        .map { line -> line.map { it == '#' }.toBooleanArray() }
-        .toTypedArray()
+    val (grid: Grid, timeParse) = measureTimedValue {
+        File(args[0])
+            .readLines()
+            .map { line -> line.map { it == '#' }.toBooleanArray() }
+            .toTypedArray()
+    }
+
+    val (answer1, time1) = measureTimedValue { part1(grid) }
+    val (answer2, time2) = measureTimedValue { part2(grid) }
 
     println("---")
-    println("Part 1: ${part1(grid)}")
-    println("Part 2: ${part2(grid)}")
+    println("Parsing ($timeParse)")
+    println("Part 1: $answer1 ($time1)")
+    println("Part 2: $answer2 ($time2)")
 }
 
 fun part1(grid: Grid) =
@@ -68,4 +75,3 @@ fun part2(grid: Grid): Int {
     }
     return count
 }
-
