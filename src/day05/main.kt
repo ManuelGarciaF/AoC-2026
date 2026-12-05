@@ -16,18 +16,19 @@ fun main(args: Array<String>) {
     require(args.size == 1) { "Requires an input file" }
 
     val (buttons, timeParse) = measureTimedValue {
-        File(args[0]).readText().split(' ').map { str ->
-            val text = str.trimStart('[').trimEnd(']')
-            when {
-                text == "bksp" -> Button.Backspace
-                text == "oct" -> Button.Octal
-                Regex("""\d""").matches(text) -> Button.Append(text[0].digitToInt())
-                Regex("""\*\d""").matches(text) -> Button.Times(text[1].digitToInt())
-                Regex("""/\d""").matches(text) -> Button.Divide(text[1].digitToInt())
-                Regex("""\d->\d""").matches(text) -> Button.Replace(text[0], text[3])
-                else -> error("Invalid button")
+        File(args[0]).readText().split(' ')
+            .map { it.trimStart('[').trimEnd(']') }
+            .map { text ->
+                when {
+                    text == "bksp" -> Button.Backspace
+                    text == "oct" -> Button.Octal
+                    Regex("""\d""").matches(text) -> Button.Append(text[0].digitToInt())
+                    Regex("""\*\d""").matches(text) -> Button.Times(text[1].digitToInt())
+                    Regex("""/\d""").matches(text) -> Button.Divide(text[1].digitToInt())
+                    Regex("""\d->\d""").matches(text) -> Button.Replace(text[0], text[3])
+                    else -> error("Invalid button")
+                }
             }
-        }
     }
 
     val (answer1, time1) = measureTimedValue { part1(buttons) }
