@@ -16,7 +16,9 @@ fun main(args: Array<String>) {
     require(args.size == 1) { "Requires an input file" }
 
     val (buttons, timeParse) = measureTimedValue {
-        File(args[0]).readText().split(' ')
+        File(args[0])
+            .readText()
+            .split(' ')
             .map { it.trimStart('[').trimEnd(']') }
             .map { text ->
                 when {
