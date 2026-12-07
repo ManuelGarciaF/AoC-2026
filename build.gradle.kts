@@ -22,3 +22,7 @@ tasks.register<JavaExec>("aoc") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("day${day}.MainKt")
 }
+
+dependencies {
+    implementation("tools.aqua:z3-turnkey:4.14.1")
+}
