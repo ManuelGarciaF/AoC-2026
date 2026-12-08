@@ -27,27 +27,28 @@ fun main(args: Array<String>) {
     println("Part 2: $answer2 ($time2)")
 }
 
-// Naive implementation. Amount of iterations can be precalculated from the fact that the resulting string's length
-// is the seed length + the sum of the first N integers, with N being the number of iterations.
+// Naive implementation, we build the string. Amount of iterations can be precalculated from the fact that the resulting
+// string's length is the seed length + the sum of the first N integers, with N being the number of iterations.
 fun Input.solveNaive() =
     (1..(sqrt(2.0 * (start + length - seed.length) + 0.25)).roundToInt())
         .fold(seed) { str, n -> str + str.substring(n - 1, n - 1 + n).reversed() }
         .substring((start - 1).toInt(), (start - 1 + length).toInt())
 
-// May be able to solve it recursively, just calculate the segments of the string we need.
-fun Input.solveRecursive() = (start-1..<(start-1+length)).map { getAt(it) }.joinToString("")
+// We can trace the indexes back to get the chars without building the string.
+fun Input.solveRecursive() = (start - 1..<(start - 1 + length)).map { getAt(it) }.joinToString("")
+
+fun Input.getAt(i: Long): Char = if (i < seed.length) seed[i.toInt()] else getAt(sourceIndex(i))
+
+// What index is this character copied from
+fun Input.sourceIndex(i: Long): Long {
+    val n = iter(i)
+    val offset = i - iterStart(n)
+    val endOfIter = 2 * n - 2
+    return endOfIter - offset // Reverses, so end-offset
+}
 
 // For an index, what iteration generates it. Uses the same formula as naive solution
 fun Input.iter(i: Long): Long = if (i < seed.length) 0 else sqrt(2.0 * (i - seed.length) + 0.25).roundToLong()
 
-// Index where iteration starts
+// Index where iteration n starts
 fun Input.iterStart(n: Long): Long = if (n == 0L) 0L else seed.length + n * (n - 1) / 2
-
-// What index is this character copied from
-fun Input.prevIndex(i: Long): Long {
-    val n = iter(i)
-    val offset = i - iterStart(n)
-    return (2*n - 2) - offset // Reverses, so -offset
-}
-
-fun Input.getAt(i: Long): Char = if (i < seed.length) seed[i.toInt()] else getAt(prevIndex(i))
